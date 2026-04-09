@@ -261,8 +261,11 @@ function App() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession ?? null);
+      if (event === "SIGNED_IN") {
+        navigateTo("/dashboard");
+      }
     });
 
     return () => {
